@@ -241,27 +241,66 @@
                 padding: 8px 16px;
                 font-size: 13px;
             }
+            /* Выдвижная шторка слева */
             .main-nav {
-                display: none;
-                order: 4;
-                width: 100%;
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                max-width: 80vw;
+                height: 100vh;
                 background-color: var(--card-bg);
+                padding-top: 80px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+                box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
             }
             .main-nav.open {
-                display: block;
+                transform: translateX(0);
             }
             .main-nav ul {
                 flex-direction: column;
                 gap: 0;
-                padding: 4px 0;
+                padding: 0;
             }
             .main-nav li {
-                border-top: 1px solid var(--border-color);
+                border-bottom: 1px solid var(--border-color);
             }
             .main-nav .nav-link {
                 display: block;
-                padding: 14px 8px;
+                padding: 16px 24px;
                 font-size: 16px;
+            }
+            .drawer-close {
+                position: absolute;
+                top: 16px;
+                right: 12px;
+                width: 44px;
+                height: 44px;
+                background: none;
+                border: none;
+                font-size: 28px;
+                line-height: 1;
+                color: var(--text-main);
+                cursor: pointer;
+            }
+            .drawer-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(15, 23, 42, 0.4);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+                z-index: 999;
+            }
+            .drawer-overlay.open {
+                opacity: 1;
+                visibility: visible;
             }
             main {
                 padding: 24px 16px;
@@ -312,6 +351,7 @@
         </a>
 
         <nav class="main-nav" aria-label="Навигация">
+            <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню">&times;</button>
             <ul>
                 <li><a href="kursy.html" class="nav-link">Курсы</a></li>
                 <li><a href="praktikum.html" class="nav-link">Практикум</a></li>
@@ -321,6 +361,9 @@
 
         <a href="login.html" class="btn-login">Войти</a>
     </header>
+
+    <!-- Затемнение фона при открытой шторке -->
+    <div class="drawer-overlay"></div>
 
     <main>
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -338,13 +381,13 @@
                 <div class="avatar-wrapper">
                     <span>👤</span>
                 </div>
-                <h2 class="user-name">Алексей Иванов</h2>
-                <p class="user-role">Студент (10 класс)</p>
+                <h2 class="user-name">Алтынай Искужина</h2>
+                <p class="user-role">Студент (11 класс)</p>
 
                 <ul class="stats-list">
                     <li><span>Дата регистрации</span> <span class="stat-value">12.03.2024</span></li>
                     <li><span>Статус аккаунта</span> <span class="stat-value">Активен</span></li>
-                    <li><span>Email</span> <span class="stat-value">alex@example.com</span></li>
+                    <li><span>Email</span> <span class="stat-value">lalalalala@gmail.com</span></li>
                 </ul>
 
                 <button class="btn-edit" type="button">Редактировать профиль</button>
@@ -374,11 +417,11 @@
                     <form>
                         <div class="form-group">
                             <label for="new-name" class="form-label">Имя и фамилия</label>
-                            <input type="text" id="new-name" class="form-input" value="Алексей Иванов">
+                            <input type="text" id="new-name" class="form-input" value="Алтынай Искужина">
                         </div>
                         <div class="form-group">
                             <label for="new-email" class="form-label">Email для уведомлений</label>
-                            <input type="email" id="new-email" class="form-input" value="alex@example.com">
+                            <input type="email" id="new-email" class="form-input" value="lalalalala@gmail.com">
                         </div>
                         <div class="form-group">
                             <label for="new-pass" class="form-label">Новый пароль (оставьте пустым, если не меняете)</label>
@@ -398,13 +441,22 @@
     <script>
         const burgerBtn = document.getElementById('burgerBtn');
         const nav = document.querySelector('.main-nav');
+        const overlay = document.querySelector('.drawer-overlay');
+        const closeBtn = document.getElementById('drawerClose');
+
+        function toggleDrawer(open) {
+            nav.classList.toggle('open', open);
+            burgerBtn.classList.toggle('open', open);
+            overlay.classList.toggle('open', open);
+            burgerBtn.setAttribute('aria-expanded', open);
+        }
 
         burgerBtn.addEventListener('click', () => {
-            nav.classList.toggle('open');
-            burgerBtn.classList.toggle('open');
-            const isOpen = nav.classList.contains('open');
-            burgerBtn.setAttribute('aria-expanded', isOpen);
+            toggleDrawer(!nav.classList.contains('open'));
         });
+
+        closeBtn.addEventListener('click', () => toggleDrawer(false));
+        overlay.addEventListener('click', () => toggleDrawer(false));
     </script>
 </body>
 </html>

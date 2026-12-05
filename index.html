@@ -12,7 +12,7 @@
     <!-- Фавикон -->
     <link rel="icon" href="Images/logo.png" type="image/png">
 
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=tp1ktO7646Ied2tr2OFvwX4uBdQxIn5DrQ_AhVHADjnQOXJYBdl2UTxxoVVAN1QjbMOeAB3IXbEYq3wkwbgfnNuK0CwqBdxVCBAj5-lTFTNp6IChinW2DkymqwNMy_-M" charset="UTF-8"></script><style>
         :root {
             --primary-color: #2A5CFF;
             --primary-hover: #1e4ad8;
@@ -330,32 +330,68 @@
                 padding: 8px 16px;
                 font-size: 13px;
             }
-            /* Выпадающее меню под шапкой */
+            /* Выдвижная шторка слева */
             .main-nav {
-                display: none;
-                order: 4;
-                width: 100%;
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                max-width: 80vw;
+                height: 100vh;
                 background-color: var(--card-bg);
+                padding-top: 80px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+                box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
             }
             .main-nav.open {
-                display: block;
+                transform: translateX(0);
             }
             .main-nav ul {
                 flex-direction: column;
                 gap: 0;
-                padding: 4px 0;
+                padding: 0;
             }
             .main-nav li {
-                border-top: 1px solid var(--border-color);
+                border-bottom: 1px solid var(--border-color);
             }
             .main-nav .nav-link {
                 display: block;
-                padding: 14px 8px;
+                padding: 16px 24px;
                 font-size: 16px;
             }
-            /* На телефоне иллюстрация прячем, остальное видно */
-            .hero-illustration {
-                display: none;
+            /* Крестик внутри шторки */
+            .drawer-close {
+                position: absolute;
+                top: 16px;
+                right: 12px;
+                width: 44px;
+                height: 44px;
+                background: none;
+                border: none;
+                font-size: 28px;
+                line-height: 1;
+                color: var(--text-main);
+                cursor: pointer;
+            }
+            /* Затемнение фона при открытой шторке */
+            .drawer-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(15, 23, 42, 0.4);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+                z-index: 999;
+            }
+            .drawer-overlay.open {
+                opacity: 1;
+                visibility: visible;
             }
             main {
                 padding: 24px 16px;
@@ -398,6 +434,8 @@
         </a>
 
         <nav class="main-nav" aria-label="Навигация по сайту">
+            <!-- Крестик закрытия шторки -->
+            <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню">&times;</button>
             <ul>
                 <li><a href="kursy.html" class="nav-link">Курсы</a></li>
                 <li><a href="praktikum.html" class="nav-link">Практикум</a></li>
@@ -407,6 +445,9 @@
 
         <a href="login.html" class="btn-login">Войти</a>
     </header>
+
+    <!-- Затемнение фона при открытой шторке -->
+    <div class="drawer-overlay"></div>
 
     <main>
         <!-- Приветственный баннер -->
@@ -465,13 +506,22 @@
     <script>
         const burgerBtn = document.getElementById('burgerBtn');
         const nav = document.querySelector('.main-nav');
+        const overlay = document.querySelector('.drawer-overlay');
+        const closeBtn = document.getElementById('drawerClose');
+
+        function toggleDrawer(open) {
+            nav.classList.toggle('open', open);
+            burgerBtn.classList.toggle('open', open);
+            overlay.classList.toggle('open', open);
+            burgerBtn.setAttribute('aria-expanded', open);
+        }
 
         burgerBtn.addEventListener('click', () => {
-            nav.classList.toggle('open');
-            burgerBtn.classList.toggle('open');
-            const isOpen = nav.classList.contains('open');
-            burgerBtn.setAttribute('aria-expanded', isOpen);
+            toggleDrawer(!nav.classList.contains('open'));
         });
+
+        closeBtn.addEventListener('click', () => toggleDrawer(false));
+        overlay.addEventListener('click', () => toggleDrawer(false));
     </script>
 
 </body>
