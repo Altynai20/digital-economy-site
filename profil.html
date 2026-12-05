@@ -86,6 +86,11 @@
             transform: translateY(-8px) rotate(-45deg);
         }
 
+        /* --- КРЕСТИК ШТОРКИ: на компьютере всегда скрыт --- */
+        .drawer-close {
+            display: none;
+        }
+
         /* --- КОНТЕНТ --- */
         main {
             max-width: 1280px; width: 100%; margin: 0 auto;
@@ -273,7 +278,9 @@
                 padding: 16px 24px;
                 font-size: 16px;
             }
+            /* Крестик внутри шторки — только на телефоне */
             .drawer-close {
+                display: block;
                 position: absolute;
                 top: 16px;
                 right: 12px;

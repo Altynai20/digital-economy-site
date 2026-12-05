@@ -12,7 +12,7 @@
     <!-- Фавикон -->
     <link rel="icon" href="Images/logo.png" type="image/png">
 
-    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=tp1ktO7646Ied2tr2OFvwX4uBdQxIn5DrQ_AhVHADjnQOXJYBdl2UTxxoVVAN1QjbMOeAB3IXbEYq3wkwbgfnNuK0CwqBdxVCBAj5-lTFTNp6IChinW2DkymqwNMy_-M" charset="UTF-8"></script><style>
+    <style>
         :root {
             --primary-color: #2A5CFF;
             --primary-hover: #1e4ad8;
@@ -126,6 +126,11 @@
         }
         .burger.open span:nth-child(3) {
             transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* --- КРЕСТИК ШТОРКИ: на компьютере всегда скрыт --- */
+        .drawer-close {
+            display: none;
         }
 
         /* --- КОНТЕНТ --- */
@@ -362,8 +367,9 @@
                 padding: 16px 24px;
                 font-size: 16px;
             }
-            /* Крестик внутри шторки */
+            /* Крестик внутри шторки — только на телефоне */
             .drawer-close {
+                display: block;
                 position: absolute;
                 top: 16px;
                 right: 12px;
@@ -392,6 +398,10 @@
             .drawer-overlay.open {
                 opacity: 1;
                 visibility: visible;
+            }
+            /* На телефоне иллюстрацию прячем */
+            .hero-illustration {
+                display: none;
             }
             main {
                 padding: 24px 16px;
