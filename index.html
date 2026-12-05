@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровая экономика — Главная</title>
+
+    <!-- SEO-атрибуты -->
+    <meta name="description" content="Образовательный портал Цифровая экономика для учащихся 8-11 классов.">
+    <meta name="keywords" content="цифровая экономика, интерактивные курсы, обучение школьников, финансовая грамотность">
+
+    <!-- Фавикон -->
+    <link rel="icon" href="Images/logo.png" type="image/png">
+
+    <style>
+        :root {
+            --primary-color: #2A5CFF;
+            --primary-hover: #1e4ad8;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* --- ШАПКА (единая для всех страниц, только логотип) --- */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 72px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link[aria-current="page"] {
+            color: var(--primary-color);
+        }
+
+        .btn-login {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* --- КОНТЕНТ --- */
+        main {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumbs a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION (баннер) --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f0f5ff;
+            border-radius: 24px;
+            padding: 60px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .hero-content p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 24px;
+            max-width: 480px;
+        }
+
+        .hero-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-illustration {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-illustration img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        /* --- БЛОК ШАГОВ (прежний стиль: длинные карточки, цветные номера) --- */
+        .steps-section {
+            padding: 60px 0 20px 0;
+        }
+
+        .steps-section h2 {
+            text-align: center;
+            margin: 0 0 40px 0;
+            color: var(--text-main);
+            font-size: 28px;
+        }
+
+        .steps-list {
+            width: 516px;
+            max-width: 90%;
+            margin: 0 auto;
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .step-card {
+            display: flex;
+            align-items: center;
+            height: 81px;
+            background-color: #ffffff;
+            border: solid #E2E8F0 2px;
+            border-radius: 12px;
+        }
+
+        .step-number {
+            font-weight: bold;
+            font-size: 22px;
+            width: 70px;
+            text-align: center;
+            padding-left: 10px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            flex-grow: 1;
+            text-align: center;
+            padding-right: 40px;
+            color: var(--text-main);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .step-01 { color: #00CC88; }
+        .step-02 { color: #2A5CFF; }
+        .step-03 { color: #6C2AFF; }
+
+        /* --- FAQ-блок (aside + details) --- */
+        .faq-aside {
+            width: 516px;
+            max-width: 90%;
+            margin: 20px auto 0 auto;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .faq-aside details {
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            background-color: #f8fafc;
+        }
+
+        .faq-aside summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .faq-aside p {
+            margin: 10px 0 0 0;
+            line-height: 1.5;
+        }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Только логотип-картинка, без дублирующей надписи -->
+        <a href="index.html" class="logo-container">
+            <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
+        </a>
+
+        <nav class="main-nav" aria-label="Навигация по сайту">
+            <ul>
+                <li><a href="kursy.html" class="nav-link">Курсы</a></li>
+                <li><a href="praktikum.html" class="nav-link">Практикум</a></li>
+                <li><a href="profil.html" class="nav-link">Профиль</a></li>
+            </ul>
+        </nav>
+
+        <a href="login.html" class="btn-login">Войти</a>
+    </header>
+
+    <main>
+        <!-- Приветственный баннер -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Образовательный портал<br>«Цифровая экономика»</h1>
+                <p>Твой старт в будущее финансового успеха. Изучай основы экономики, проходи интерактивные курсы, управляй виртуальным бюджетом в симуляторах и зарабатывай достижения. Платформа создана специально для учащихся 8-11 классов.</p>
+                <a href="kursy.html" class="hero-btn">Начать обучение</a>
+            </div>
+
+            <figure class="hero-illustration">
+                <img src="Images/main-pic.png" alt="Иллюстрация образовательного портала">
+                <figcaption>Интерактивное обучение для старшеклассников</figcaption>
+            </figure>
+        </section>
+
+        <!-- Блок шагов обучения -->
+        <section class="steps-section">
+            <h2>Как устроен процесс обучения?</h2>
+
+            <ol class="steps-list">
+                <li>
+                    <article class="step-card">
+                        <span class="step-number step-01">01</span>
+                        <p class="step-text">Зарегистрируйся на платформе в 2 клика</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="step-card">
+                        <span class="step-number step-02">02</span>
+                        <p class="step-text">Выбери интересующий курс или бизнес-кейс</p>
+                    </article>
+                </li>
+                <li>
+                    <article class="step-card">
+                        <span class="step-number step-03">03</span>
+                        <p class="step-text">Пройди тесты, сдай задания и получи сертификат</p>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Блок с дополнительной информацией -->
+        <aside class="faq-aside">
+            <details>
+                <summary>Нужна ли регистрация для прохождения курсов?</summary>
+                <p>Да, после регистрации прогресс курсов и достижения сохраняются автоматически.</p>
+            </details>
+        </aside>
+    </main>
+
+    <footer>
+        <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
+    </footer>
+
+</body>
+</html>

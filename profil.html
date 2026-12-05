@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя — Цифровая экономика</title>
+
+    <meta name="description" content="Личный кабинет пользователя образовательной платформы.">
+    <link rel="icon" href="Images/logo.png" type="image/png">
+
+    <style>
+        :root {
+            --primary-color: #2A5CFF;
+            --primary-hover: #1e4ad8;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #e5e7eb;
+            --success-color: #22c55e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* --- ШАПКА (единая) --- */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 72px;
+        }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 48px; width: auto; object-fit: contain; }
+        .main-nav ul { display: flex; list-style: none; gap: 32px; }
+        .nav-link {
+            text-decoration: none; color: var(--text-secondary);
+            font-size: 14px; font-weight: 500; transition: color 0.2s;
+        }
+        .nav-link:hover, .nav-link[aria-current="page"] { color: var(--primary-color); }
+        .btn-login {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 10px 24px; border-radius: 12px; font-weight: 600;
+            font-size: 14px; cursor: pointer; text-decoration: none;
+        }
+        .btn-login:hover { background-color: var(--primary-hover); }
+
+        /* --- КОНТЕНТ --- */
+        main {
+            max-width: 1280px; width: 100%; margin: 0 auto;
+            padding: 40px;
+        }
+
+        .breadcrumbs {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 24px; font-size: 13px; color: var(--text-secondary);
+        }
+        .breadcrumbs a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumbs a:hover { color: var(--primary-color); }
+
+        h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; color: var(--text-main); }
+        .subtitle { color: var(--text-secondary); margin-bottom: 32px; font-size: 15px; }
+
+        /* --- СЕТКА ПРОФИЛЯ --- */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 32px;
+        }
+
+        /* --- ЛЕВАЯ КОЛОНКА (АВАТАР И ДАННЫЕ) --- */
+        .profile-sidebar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .avatar-wrapper {
+            width: 120px; height: 120px;
+            background: #e0e7ff;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 48px;
+            overflow: hidden;
+            border: 4px solid var(--card-bg);
+        }
+        .user-name {
+            font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--text-main);
+        }
+        .user-role {
+            font-size: 14px; color: var(--text-secondary); margin-bottom: 24px;
+        }
+        .stats-list {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+        .stats-list li {
+            display: flex; justify-content: space-between;
+            padding: 12px 0; border-bottom: 1px solid #f1f5f9;
+            font-size: 14px; color: var(--text-secondary);
+        }
+        .stats-list li:last-child { border-bottom: none; }
+        .stats-list .stat-value { color: var(--text-main); font-weight: 600; }
+
+        .btn-edit {
+            width: 100%; padding: 12px;
+            background: transparent; border: 1px solid var(--border-color);
+            border-radius: 12px; color: var(--text-main);
+            font-weight: 600; cursor: pointer;
+        }
+        .btn-edit:hover { border-color: var(--text-main); color: var(--text-main); }
+
+        /* --- ПРАВАЯ КОЛОНКА (СТАТИСТИКА И НАСТРОЙКИ) --- */
+        .profile-main { display: flex; flex-direction: column; gap: 24px; }
+
+        .stat-cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;
+        }
+        .stat-card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 24px;
+        }
+        .stat-card h3 { font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; }
+        .stat-card .value { font-size: 28px; font-weight: 700; color: var(--text-main); }
+        .stat-card.type-progress .value { color: var(--primary-color); }
+        .stat-card.type-points .value { color: #f59e0b; }
+        .stat-card.type-certs .value { color: var(--success-color); }
+
+        .settings-block {
+            background: var(--card-bg); border-radius: 16px; padding: 32px;
+            border: 1px solid var(--border-color);
+        }
+        .settings-block h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 24px; color: var(--text-main);
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-label {
+            display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-secondary);
+        }
+        .form-input {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color);
+            border-radius: 12px; font-size: 14px; color: var(--text-main);
+        }
+        .form-input:focus {
+            outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(42, 92, 255, 0.1);
+        }
+        .btn-save {
+            background: var(--primary-color); color: white; border: none;
+            padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer;
+        }
+        .btn-save:hover { background: var(--primary-hover); }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            padding: 40px; text-align: center; color: var(--text-secondary);
+            font-size: 14px; border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
+        </a>
+        <nav class="main-nav" aria-label="Навигация">
+            <ul>
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="kursy.html" class="nav-link">Курсы</a></li>
+                <li><a href="praktikum.html" class="nav-link">Практикум</a></li>
+                <li><a href="profil.html" class="nav-link" aria-current="page">Профиль</a></li>
+            </ul>
+        </nav>
+        <a href="login.html" class="btn-login">Войти</a>
+    </header>
+
+    <main>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>/</span>
+            <span>Профиль</span>
+        </nav>
+
+        <h1>Личный кабинет</h1>
+        <p class="subtitle">Управление профилем, просмотр прогресса и достижений</p>
+
+        <div class="profile-grid">
+            <!-- Левая колонка: Аватар и базовая статистика -->
+            <aside class="profile-sidebar">
+                <div class="avatar-wrapper">
+                    <span>👤</span>
+                </div>
+                <h2 class="user-name">Алексей Иванов</h2>
+                <p class="user-role">Студент (10 класс)</p>
+
+                <ul class="stats-list">
+                    <li><span>Дата регистрации</span> <span class="stat-value">12.03.2024</span></li>
+                    <li><span>Статус аккаунта</span> <span class="stat-value">Активен</span></li>
+                    <li><span>Email</span> <span class="stat-value">alex@example.com</span></li>
+                </ul>
+
+                <button class="btn-edit" type="button">Редактировать профиль</button>
+            </aside>
+
+            <!-- Правая колонка: Статистика и настройки -->
+            <section class="profile-main">
+                <!-- Карточки статистики -->
+                <div class="stat-cards">
+                    <article class="stat-card type-progress">
+                        <h3>Прогресс обучения</h3>
+                        <div class="value">68%</div>
+                    </article>
+                    <article class="stat-card type-points">
+                        <h3>Накопленные баллы</h3>
+                        <div class="value">1,240</div>
+                    </article>
+                    <article class="stat-card type-certs">
+                        <h3>Получено сертификатов</h3>
+                        <div class="value">3</div>
+                    </article>
+                </div>
+
+                <!-- Блок настроек -->
+                <div class="settings-block">
+                    <h2>Настройки профиля</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="new-name" class="form-label">Имя и фамилия</label>
+                            <input type="text" id="new-name" class="form-input" value="Алексей Иванов">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-email" class="form-label">Email для уведомлений</label>
+                            <input type="email" id="new-email" class="form-input" value="alex@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-pass" class="form-label">Новый пароль (оставьте пустым, если не меняете)</label>
+                            <input type="password" id="new-pass" class="form-input" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn-save">Сохранить изменения</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
+    </footer>
+</body>
+</html>

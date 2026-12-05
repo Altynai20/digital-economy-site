@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практикум — Загрузка задания</title>
+
+    <meta name="description" content="Страница загрузки практического задания для проверки преподавателем.">
+    <link rel="icon" href="Images/logo.png" type="image/png">
+
+    <style>
+        :root {
+            --primary-color: #2A5CFF;
+            --primary-hover: #1e4ad8;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --border-color: #e5e7eb;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* --- ШАПКА (единая) --- */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 72px;
+        }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 48px; width: auto; object-fit: contain; }
+        .main-nav ul { display: flex; list-style: none; gap: 32px; }
+        .nav-link {
+            text-decoration: none; color: var(--text-secondary);
+            font-size: 14px; font-weight: 500; transition: color 0.2s;
+        }
+        .nav-link:hover, .nav-link[aria-current="page"] { color: var(--primary-color); }
+        .btn-login {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 10px 24px; border-radius: 12px; font-weight: 600;
+            font-size: 14px; cursor: pointer; text-decoration: none;
+        }
+        .btn-login:hover { background-color: var(--primary-hover); }
+
+        /* --- КОНТЕНТ --- */
+        main {
+            max-width: 1280px; width: 100%; margin: 0 auto;
+            padding: 40px;
+        }
+
+        .breadcrumbs {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 24px; font-size: 13px; color: var(--text-secondary);
+        }
+        .breadcrumbs a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumbs a:hover { color: var(--primary-color); }
+
+        h1 { font-size: 28px; font-weight: 800; margin-bottom: 16px; color: var(--text-main); }
+        .subtitle { color: var(--text-secondary); margin-bottom: 32px; font-size: 15px; }
+
+        /* --- ЗОНА ЗАГРУЗКИ (DRAG & DROP) --- */
+        .upload-container {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .upload-container.dragover {
+            border-color: var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        .upload-icon {
+            font-size: 48px; margin-bottom: 16px;
+            display: block; color: var(--primary-color);
+        }
+        .upload-text { font-size: 16px; color: var(--text-main); margin-bottom: 8px; }
+        .upload-link { color: var(--primary-color); font-weight: 600; cursor: pointer; text-decoration: underline; }
+        .upload-link:hover { color: var(--primary-hover); }
+        .file-name {
+            margin-top: 16px; padding: 8px 16px; background: #f1f5f9;
+            border-radius: 8px; font-size: 14px; color: var(--text-main);
+            display: none; /* Скрыто по умолчанию */
+        }
+        .file-name.visible { display: block; }
+
+        /* --- ПРОГРЕСС-БАР --- */
+        .progress-wrapper {
+            margin-top: 24px; display: none; /* Скрыт по умолчанию */
+        }
+        .progress-wrapper.active { display: block; }
+        .progress-bar-bg {
+            height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%; background: var(--primary-color); width: 0%;
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            margin-top: 8px; font-size: 13px; color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* --- КНОПКИ --- */
+        .actions-row {
+            display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap;
+        }
+        .btn-primary {
+            flex: 1; min-width: 200px; background: var(--primary-color);
+            color: white; border: none; padding: 14px; border-radius: 12px;
+            font-weight: 600; font-size: 16px; cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary {
+            flex: 1; min-width: 200px; background: transparent;
+            color: var(--text-secondary); border: 1px solid var(--border-color);
+            padding: 14px; border-radius: 12px; font-weight: 600;
+            font-size: 16px; cursor: pointer;
+        }
+        .btn-secondary:hover { border-color: var(--text-main); color: var(--text-main); }
+
+        /* --- ПОДВАЛ --- */
+        footer {
+            padding: 40px; text-align: center; color: var(--text-secondary);
+            font-size: 14px; border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
+        </a>
+        <nav class="main-nav" aria-label="Навигация">
+            <ul>
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="kursy.html" class="nav-link">Курсы</a></li>
+                <li><a href="praktikum.html" class="nav-link" aria-current="page">Практикум</a></li>
+                <li><a href="profil.html" class="nav-link">Профиль</a></li>
+            </ul>
+        </nav>
+        <a href="login.html" class="btn-login">Войти</a>
+    </header>
+
+    <main>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>/</span>
+            <a href="#">Практикум</a>
+            <span>/</span>
+            <span>Кейс: Семейный бюджет</span>
+        </nav>
+
+        <h1>Загрузка практического задания</h1>
+        <p class="subtitle">Изучите бизнес-кейс, скачайте шаблон, выполните расчеты и загрузите готовый файл на проверку преподавателю. Допустимые форматы: .pdf, .docx (макс. 10 Мб)</p>
+
+        <!-- Форма загрузки -->
+        <form id="uploadForm" class="upload-container" enctype="multipart/form-data">
+            <input type="file" id="fileInput" accept=".pdf,.docx" style="display: none;">
+            
+            <span class="upload-icon">📁</span>
+            <p class="upload-text">Перетащите файлы сюда или <span class="upload-link" id="browseLink">выберите на компьютере</span></p>
+            
+            <div class="file-name" id="fileName">Файл не выбран</div>
+
+            <div class="progress-wrapper" id="progressWrapper">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">Загрузка...</p>
+            </div>
+        </form>
+
+        <div class="actions-row">
+            <button type="button" class="btn-primary" id="submitBtn">Сдать задание</button>
+            <button type="button" class="btn-secondary">Скачать шаблон</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const browseLink = document.getElementById('browseLink');
+        const uploadForm = document.getElementById('uploadForm');
+        const fileNameDiv = document.getElementById('fileName');
+        const progressWrapper = document.getElementById('progressWrapper');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Клик по ссылке открывает выбор файла
+        browseLink.addEventListener('click', () => fileInput.click());
+
+        // Выбор файла
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files;
+            if (file) {
+                fileNameDiv.textContent = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Мб)`;
+                fileNameDiv.classList.add('visible');
+            }
+        });
+
+        // Drag & Drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadForm.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadForm.addEventListener(eventName, () => uploadForm.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadForm.addEventListener(eventName, () => uploadForm.classList.remove('dragover'), false);
+        });
+
+        uploadForm.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                const file = files;
+                // Простая валидация
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('Файл слишком большой! Максимум 10 Мб.');
+                    return;
+                }
+                if (!file.type.includes('pdf') && !file.type.includes('msword')) {
+                    alert('Неверный формат! Разрешены только .pdf и .docx');
+                    return;
+                }
+                
+                fileNameDiv.textContent = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Мб)`;
+                fileNameDiv.classList.add('visible');
+                
+                // Эмуляция загрузки
+                simulateUpload();
+            }
+        }
+
+        // Имитация процесса загрузки при нажатии кнопки
+        submitBtn.addEventListener('click', () => {
+            const file = fileInput.files;
+            if (!file) {
+                alert('Пожалуйста, выберите файл для загрузки!');
+                return;
+            }
+            simulateUpload();
+        });
+
+        function simulateUpload() {
+            progressWrapper.classList.add('active');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    progressText.textContent = 'Файл успешно загружен!';
+                    progressText.style.color = '#22c55e';
+                    submitBtn.textContent = 'Задание сдано';
+                    submitBtn.style.backgroundColor = '#22c55e';
+                    alert('Файл отправлен на проверку преподавателю!');
+                } else {
+                    width += Math.random() * 15;
+                    if (width > 100) width = 100;
+                    progressBar.style.width = width + '%';
+                    progressText.textContent = `Загрузка: \${Math.round(width)}%`;
+                }
+            }, 200);
+        }
+    </script>
+</body>
+</html>
