@@ -28,7 +28,7 @@
             line-height: 1.5;
         }
 
-        /* --- ШАПКА (единая) --- */
+        /* --- ШАПКА (единая для всех страниц) --- */
         header {
             background-color: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
@@ -52,6 +52,39 @@
             font-size: 14px; cursor: pointer; text-decoration: none;
         }
         .btn-login:hover { background-color: var(--primary-hover); }
+
+        /* --- КНОПКА-БУРГЕР (на компьютере скрыта) --- */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .burger.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .burger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
 
         /* --- КОНТЕНТ --- */
         main {
@@ -168,22 +201,124 @@
             padding: 40px; text-align: center; color: var(--text-secondary);
             font-size: 14px; border-top: 1px solid var(--border-color);
         }
+
+        /* --- АДАПТИВНОСТЬ: планшет и телефон --- */
+        @media (max-width: 1024px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .profile-sidebar {
+                text-align: center;
+            }
+        }
+
+        /* --- АДАПТИВНОСТЬ: телефон --- */
+        @media (max-width: 768px) {
+            header {
+                position: relative;
+                height: 64px;
+                min-height: 64px;
+                padding: 0 12px;
+            }
+            .logo-container {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                height: 64px;
+                transform: translateX(-50%);
+            }
+            .logo-img {
+                height: 36px;
+            }
+            .burger {
+                display: flex;
+                order: 1;
+            }
+            .btn-login {
+                order: 3;
+                margin-left: auto;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            .main-nav {
+                display: none;
+                order: 4;
+                width: 100%;
+                background-color: var(--card-bg);
+            }
+            .main-nav.open {
+                display: block;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 4px 0;
+            }
+            .main-nav li {
+                border-top: 1px solid var(--border-color);
+            }
+            .main-nav .nav-link {
+                display: block;
+                padding: 14px 8px;
+                font-size: 16px;
+            }
+            main {
+                padding: 24px 16px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .subtitle {
+                margin-bottom: 24px;
+            }
+            .profile-sidebar {
+                padding: 24px 16px;
+            }
+            .avatar-wrapper {
+                width: 96px;
+                height: 96px;
+                font-size: 40px;
+            }
+            .stat-cards {
+                gap: 16px;
+            }
+            .stat-card {
+                padding: 18px;
+            }
+            .stat-card .value {
+                font-size: 24px;
+            }
+            .settings-block {
+                padding: 24px 16px;
+            }
+            .btn-save {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
 
     <header>
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <a href="index.html" class="logo-container">
             <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
         </a>
+
         <nav class="main-nav" aria-label="Навигация">
             <ul>
-                <li><a href="index.html" class="nav-link">Главная</a></li>
                 <li><a href="kursy.html" class="nav-link">Курсы</a></li>
                 <li><a href="praktikum.html" class="nav-link">Практикум</a></li>
                 <li><a href="profil.html" class="nav-link" aria-current="page">Профиль</a></li>
             </ul>
         </nav>
+
         <a href="login.html" class="btn-login">Войти</a>
     </header>
 
@@ -259,5 +394,17 @@
     <footer>
         <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
     </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const nav = document.querySelector('.main-nav');
+
+        burgerBtn.addEventListener('click', () => {
+            nav.classList.toggle('open');
+            burgerBtn.classList.toggle('open');
+            const isOpen = nav.classList.contains('open');
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
 </body>
 </html>

@@ -36,7 +36,7 @@
             line-height: 1.5;
         }
 
-        /* --- ШАПКА (единая для всех страниц, только логотип) --- */
+        /* --- ШАПКА --- */
         header {
             background-color: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
@@ -95,30 +95,45 @@
             background-color: var(--primary-hover);
         }
 
+        /* --- КНОПКА-БУРГЕР (на компьютере скрыта) --- */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .burger.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .burger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
         /* --- КОНТЕНТ --- */
         main {
             max-width: 1280px;
             width: 100%;
             margin: 0 auto;
             padding: 40px;
-        }
-
-        .breadcrumbs {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 24px;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .breadcrumbs a {
-            color: var(--text-secondary);
-            text-decoration: none;
-        }
-
-        .breadcrumbs a:hover {
-            color: var(--primary-color);
         }
 
         /* --- HERO SECTION (баннер) --- */
@@ -172,7 +187,7 @@
             height: auto;
         }
 
-        /* --- БЛОК ШАГОВ (прежний стиль: длинные карточки, цветные номера) --- */
+        /* --- БЛОК ШАГОВ --- */
         .steps-section {
             padding: 60px 0 20px 0;
         }
@@ -226,7 +241,7 @@
         .step-02 { color: #2A5CFF; }
         .step-03 { color: #6C2AFF; }
 
-        /* --- FAQ-блок (aside + details) --- */
+        /* --- FAQ-блок --- */
         .faq-aside {
             width: 516px;
             max-width: 90%;
@@ -262,12 +277,122 @@
             border-top: 1px solid var(--border-color);
             margin-top: 40px;
         }
+
+        /* --- АДАПТИВНОСТЬ: планшет (картинка остаётся, баннер в столбик) --- */
+        @media (max-width: 1024px) {
+            .hero-section {
+                flex-direction: column;
+                padding: 40px 24px;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .hero-illustration {
+                width: 100%;
+                text-align: center;
+                margin-top: 32px;
+            }
+            .hero-content h1 br {
+                display: none;
+            }
+        }
+
+        /* --- АДАПТИВНОСТЬ: телефон --- */
+        @media (max-width: 768px) {
+            header {
+                position: relative;
+                height: 64px;
+                min-height: 64px;
+                padding: 0 12px;
+            }
+            /* Логотип строго по центру шапки */
+            .logo-container {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                height: 64px;
+                transform: translateX(-50%);
+            }
+            .logo-img {
+                height: 36px;
+            }
+            /* Бургер слева, «Войти» справа */
+            .burger {
+                display: flex;
+                order: 1;
+            }
+            .btn-login {
+                order: 3;
+                margin-left: auto;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            /* Выпадающее меню под шапкой */
+            .main-nav {
+                display: none;
+                order: 4;
+                width: 100%;
+                background-color: var(--card-bg);
+            }
+            .main-nav.open {
+                display: block;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 4px 0;
+            }
+            .main-nav li {
+                border-top: 1px solid var(--border-color);
+            }
+            .main-nav .nav-link {
+                display: block;
+                padding: 14px 8px;
+                font-size: 16px;
+            }
+            /* На телефоне иллюстрация прячем, остальное видно */
+            .hero-illustration {
+                display: none;
+            }
+            main {
+                padding: 24px 16px;
+            }
+            .hero-section {
+                padding: 32px 20px;
+            }
+            .hero-content h1 {
+                font-size: 26px;
+            }
+            .steps-section {
+                padding: 40px 0 10px 0;
+            }
+            .step-card {
+                height: auto;
+                padding: 14px 10px;
+            }
+            .step-text {
+                padding-right: 10px;
+            }
+            .faq-aside {
+                margin-top: 30px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <!-- Только логотип-картинка, без дублирующей надписи -->
+        <!-- Бургер: на телефоне слева, на компьютере скрыт -->
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Логотип: на телефоне по центру -->
         <a href="index.html" class="logo-container">
             <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
         </a>
@@ -336,6 +461,18 @@
     <footer>
         <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
     </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const nav = document.querySelector('.main-nav');
+
+        burgerBtn.addEventListener('click', () => {
+            nav.classList.toggle('open');
+            burgerBtn.classList.toggle('open');
+            const isOpen = nav.classList.contains('open');
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
 
 </body>
 </html>
