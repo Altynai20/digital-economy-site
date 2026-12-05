@@ -36,7 +36,7 @@
             line-height: 1.5;
         }
 
-        /* --- ШАПКА (единая для всех страниц, только логотип) --- */
+        /* --- ШАПКА (единая для всех страниц) --- */
         header {
             background-color: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
@@ -93,6 +93,40 @@
 
         .btn-login:hover {
             background-color: var(--primary-hover);
+        }
+
+        /* --- КНОПКА-БУРГЕР (на компьютере скрыта) --- */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        /* Анимация: три линии превращаются в крестик, когда меню открыто */
+        .burger.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .burger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
         }
 
         /* --- КОНТЕНТ --- */
@@ -160,6 +194,7 @@
             width: 100%;
         }
 
+        /* На компьютере баннеры однотонные */
         .banner-finance { background: #8b2fe8; }
         .banner-security { background: #22c55e; }
         .banner-business { background: #2f6bff; }
@@ -252,12 +287,101 @@
             font-size: 14px;
             border-top: 1px solid var(--border-color);
         }
+
+        /* --- ГРАДИЕНТЫ БАННЕРОВ: только планшет и телефон --- */
+        @media (max-width: 1024px) {
+            /* Финансы (фиолетовый) перетекает в Кибербезопасность (зелёный) */
+            .banner-finance {
+                background: linear-gradient(135deg, #8b2fe8 0%, #22c55e 100%);
+            }
+
+            /* Кибербезопасность (зелёный) перетекает в Бизнес (синий) */
+            .banner-security {
+                background: linear-gradient(135deg, #22c55e 0%, #2f6bff 100%);
+            }
+
+            /* Бизнес (синий) замыкает круг — перетекает обратно в Финансы (фиолетовый) */
+            .banner-business {
+                background: linear-gradient(135deg, #2f6bff 0%, #8b2fe8 100%);
+            }
+        }
+
+        /* --- АДАПТИВНОСТЬ: телефон --- */
+        @media (max-width: 768px) {
+            header {
+                position: relative;
+                height: 64px;
+                min-height: 64px;
+                padding: 0 12px;
+            }
+            /* Логотип строго по центру шапки */
+            .logo-container {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                height: 64px;
+                transform: translateX(-50%);
+            }
+            .logo-img {
+                height: 36px;
+            }
+            /* Бургер слева, «Войти» справа */
+            .burger {
+                display: flex;
+                order: 1;
+            }
+            .btn-login {
+                order: 3;
+                margin-left: auto;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            /* Выпадающее меню под шапкой */
+            .main-nav {
+                display: none;
+                order: 4;
+                width: 100%;
+                background-color: var(--card-bg);
+            }
+            .main-nav.open {
+                display: block;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 4px 0;
+            }
+            .main-nav li {
+                border-top: 1px solid var(--border-color);
+            }
+            .main-nav .nav-link {
+                display: block;
+                padding: 14px 8px;
+                font-size: 16px;
+            }
+            main {
+                padding: 24px 16px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .course-grid {
+                gap: 16px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <!-- Только логотип-картинка, без дублирующей надписи -->
+        <!-- Бургер: на телефоне слева, на компьютере скрыт -->
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Логотип: на телефоне по центру -->
         <a href="index.html" class="logo-container">
             <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
         </a>
@@ -348,6 +472,18 @@
     <footer>
         <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
     </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const nav = document.querySelector('.main-nav');
+
+        burgerBtn.addEventListener('click', () => {
+            nav.classList.toggle('open');
+            burgerBtn.classList.toggle('open');
+            const isOpen = nav.classList.contains('open');
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
 
 </body>
 </html>

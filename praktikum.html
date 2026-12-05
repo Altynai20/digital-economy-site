@@ -29,7 +29,7 @@
             line-height: 1.5;
         }
 
-        /* --- ШАПКА (единая) --- */
+        /* --- ШАПКА (единая для всех страниц) --- */
         header {
             background-color: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
@@ -53,6 +53,39 @@
             font-size: 14px; cursor: pointer; text-decoration: none;
         }
         .btn-login:hover { background-color: var(--primary-hover); }
+
+        /* --- КНОПКА-БУРГЕР (на компьютере скрыта) --- */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .burger.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .burger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
 
         /* --- КОНТЕНТ --- */
         main {
@@ -94,13 +127,13 @@
         .file-name {
             margin-top: 16px; padding: 8px 16px; background: #f1f5f9;
             border-radius: 8px; font-size: 14px; color: var(--text-main);
-            display: none; /* Скрыто по умолчанию */
+            display: none;
         }
         .file-name.visible { display: block; }
 
         /* --- ПРОГРЕСС-БАР --- */
         .progress-wrapper {
-            margin-top: 24px; display: none; /* Скрыт по умолчанию */
+            margin-top: 24px; display: none;
         }
         .progress-wrapper.active { display: block; }
         .progress-bar-bg {
@@ -138,22 +171,107 @@
             padding: 40px; text-align: center; color: var(--text-secondary);
             font-size: 14px; border-top: 1px solid var(--border-color);
         }
+
+        /* --- АДАПТИВНОСТЬ: телефон --- */
+        @media (max-width: 768px) {
+            header {
+                position: relative;
+                height: 64px;
+                min-height: 64px;
+                padding: 0 12px;
+            }
+            .logo-container {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                height: 64px;
+                transform: translateX(-50%);
+            }
+            .logo-img {
+                height: 36px;
+            }
+            .burger {
+                display: flex;
+                order: 1;
+            }
+            .btn-login {
+                order: 3;
+                margin-left: auto;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            .main-nav {
+                display: none;
+                order: 4;
+                width: 100%;
+                background-color: var(--card-bg);
+            }
+            .main-nav.open {
+                display: block;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 4px 0;
+            }
+            .main-nav li {
+                border-top: 1px solid var(--border-color);
+            }
+            .main-nav .nav-link {
+                display: block;
+                padding: 14px 8px;
+                font-size: 16px;
+            }
+            main {
+                padding: 24px 16px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            /* Зона загрузки: компактнее, но тапабельная */
+            .upload-container {
+                padding: 28px 16px;
+            }
+            .upload-icon {
+                font-size: 36px;
+            }
+            .upload-text {
+                font-size: 14px;
+            }
+            /* Кнопки в столбик на всю ширину — удобно нажимать пальцем */
+            .actions-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                min-width: 0;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
 
     <header>
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <a href="index.html" class="logo-container">
             <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
         </a>
+
         <nav class="main-nav" aria-label="Навигация">
             <ul>
-                <li><a href="index.html" class="nav-link">Главная</a></li>
                 <li><a href="kursy.html" class="nav-link">Курсы</a></li>
                 <li><a href="praktikum.html" class="nav-link" aria-current="page">Практикум</a></li>
                 <li><a href="profil.html" class="nav-link">Профиль</a></li>
             </ul>
         </nav>
+
         <a href="login.html" class="btn-login">Войти</a>
     </header>
 
@@ -161,9 +279,7 @@
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
             <a href="index.html">Главная</a>
             <span>/</span>
-            <a href="#">Практикум</a>
-            <span>/</span>
-            <span>Кейс: Семейный бюджет</span>
+            <span>Практикум</span>
         </nav>
 
         <h1>Загрузка практического задания</h1>
@@ -197,6 +313,16 @@
     </footer>
 
     <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const nav = document.querySelector('.main-nav');
+
+        burgerBtn.addEventListener('click', () => {
+            nav.classList.toggle('open');
+            burgerBtn.classList.toggle('open');
+            const isOpen = nav.classList.contains('open');
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+
         const fileInput = document.getElementById('fileInput');
         const browseLink = document.getElementById('browseLink');
         const uploadForm = document.getElementById('uploadForm');
@@ -211,7 +337,7 @@
 
         // Выбор файла
         fileInput.addEventListener('change', (e) => {
-            const file = e.target.files;
+            const file = e.target.files[0];
             if (file) {
                 fileNameDiv.textContent = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Мб)`;
                 fileNameDiv.classList.add('visible');
@@ -242,8 +368,7 @@
             const dt = e.dataTransfer;
             const files = dt.files;
             if (files.length > 0) {
-                const file = files;
-                // Простая валидация
+                const file = files[0];
                 if (file.size > 10 * 1024 * 1024) {
                     alert('Файл слишком большой! Максимум 10 Мб.');
                     return;
@@ -256,14 +381,13 @@
                 fileNameDiv.textContent = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Мб)`;
                 fileNameDiv.classList.add('visible');
                 
-                // Эмуляция загрузки
                 simulateUpload();
             }
         }
 
         // Имитация процесса загрузки при нажатии кнопки
         submitBtn.addEventListener('click', () => {
-            const file = fileInput.files;
+            const file = fileInput.files[0];
             if (!file) {
                 alert('Пожалуйста, выберите файл для загрузки!');
                 return;
@@ -286,7 +410,7 @@
                     width += Math.random() * 15;
                     if (width > 100) width = 100;
                     progressBar.style.width = width + '%';
-                    progressText.textContent = `Загрузка: \${Math.round(width)}%`;
+                    progressText.textContent = 'Загрузка: ' + Math.round(width) + '%';
                 }
             }, 200);
         }
