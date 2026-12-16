@@ -4,97 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Практикум — Загрузка задания</title>
-
-    <meta name="description" content="Страница загрузки практического задания для проверки преподавателем.">
     <link rel="icon" href="Images/logo.png" type="image/png">
-    <!-- Внешняя таблица стилей -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <a href="index.html" class="logo-container">
-            <img src="Images/logo.png" alt="Логотип Цифровая экономика" class="logo-img">
-        </a>
-
-        <nav class="main-nav" aria-label="Навигация">
-            <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню">&times;</button>
-            <ul>
-                <li><a href="kursy.html" class="nav-link">Курсы</a></li>
-                <li><a href="praktikum.html" class="nav-link" aria-current="page">Практикум</a></li>
-                <li><a href="profil.html" class="nav-link">Профиль</a></li>
-            </ul>
-        </nav>
-
-        <a href="login.html" class="btn-login">Войти</a>
-    </header>
-
-    <!-- Затемнение фона при открытой шторке -->
-    <div class="drawer-overlay"></div>
-
-    <main>
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a href="index.html">Главная</a>
-            <span>/</span>
-            <span>Практикум</span>
-        </nav>
-
-        <h1>Загрузка практического задания</h1>
-        <p class="subtitle">Изучите бизнес-кейс, скачайте шаблон, выполните расчеты и загрузите готовый файл на проверку преподавателю. Допустимые форматы: .pdf, .docx (макс. 10 Мб)</p>
-
-        <!-- Форма загрузки -->
-        <form id="uploadForm" class="upload-container" enctype="multipart/form-data">
-            <input type="file" id="fileInput" accept=".pdf,.docx" style="display: none;">
-            
-            <span class="upload-icon">📁</span>
-            <p class="upload-text">Перетащите файлы сюда или <span class="upload-link" id="browseLink">выберите на компьютере</span></p>
-            
-            <div class="file-name" id="fileName">Файл не выбран</div>
-
-            <div class="progress-wrapper" id="progressWrapper">
-                <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" id="progressBar"></div>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container position-relative">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand navbar-brand-mobile d-lg-none m-0" href="index.html">
+                <img src="Images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+            <a class="navbar-brand d-none d-lg-flex align-items-center" href="index.html">
+                <img src="Images/logo.png" alt="Логотип" class="logo-img">
+            </a>
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+                <div class="offcanvas-header border-bottom">
+                    <h5 class="offcanvas-title fw-bold">Меню</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
                 </div>
-                <p class="progress-text" id="progressText">Загрузка...</p>
+                <div class="offcanvas-body justify-content-center">
+                    <ul class="navbar-nav gap-lg-4">
+                        <li class="nav-item"><a class="nav-link" href="kursy.html">Курсы</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="praktikum.html">Практикум</a></li>
+                        <li class="nav-item"><a class="nav-link" href="profil.html">Профиль</a></li>
+                    </ul>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-primary px-3 px-md-4 py-2">Войти</a>
+        </div>
+    </nav>
+
+    <main class="container py-4 py-md-5">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-secondary">Главная</a></li>
+                <li class="breadcrumb-item active">Практикум</li>
+            </ol>
+        </nav>
+
+        <h1 class="fw-bolder mb-2">Загрузка практического задания</h1>
+        <p class="text-secondary mb-4">
+            Изучите бизнес-кейс, скачайте шаблон, выполните расчеты и загрузите готовый файл на проверку преподавателю. Допустимые форматы: .pdf, .docx (макс. 10 Мб)
+        </p>
+
+        <form id="uploadForm" class="upload-container p-4 p-md-5 text-center shadow-sm" enctype="multipart/form-data">
+            <input type="file" id="fileInput" accept=".pdf,.docx" class="d-none">
+            <div class="display-4 mb-3">📁</div>
+            <p class="fs-6 mb-2">
+                Перетащите файлы сюда или <span class="upload-link" id="browseLink">выберите на компьютере</span>
+            </p>
+            <div class="badge bg-light text-dark border px-3 py-2 mt-2 d-none" id="fileName">Файл не выбран</div>
+
+            <div class="mt-4 d-none" id="progressWrapper">
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="progressBar" style="width: 0%;"></div>
+                </div>
+                <p class="small text-secondary mt-2 mb-0" id="progressText">Загрузка...</p>
             </div>
         </form>
 
-        <div class="actions-row">
-            <button type="button" class="btn-primary" id="submitBtn">Сдать задание</button>
-            <button type="button" class="btn-secondary">Скачать шаблон</button>
+        <div class="row g-3 mt-3">
+            <div class="col-12 col-md-6">
+                <button type="button" class="btn btn-primary btn-lg w-100" id="submitBtn">Сдать задание</button>
+            </div>
+            <div class="col-12 col-md-6">
+                <button type="button" class="btn btn-outline-secondary btn-lg w-100" data-bs-toggle="modal" data-bs-target="#caseModal">
+                    Условия бизнес-кейса
+                </button>
+            </div>
         </div>
     </main>
+    <div class="modal fade" id="caseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold">Бизнес-кейс: Личный финансовый план</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-secondary small">
+                    <p>Составьте бюджет школьника на 3 месяца с учётом карманных расходов, накоплений на цель и финансовой подушки безопасности (минимум 10%).</p>
+                    <p class="mb-0">Оформите расчёты в документе <strong>.pdf</strong> или <strong>.docx</strong> и загрузите в форму на странице.</p>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Понятно</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <footer>
-        <p>© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
+    <footer class="py-4 mt-5 text-center">
+        <div class="container">
+            <p class="mb-0">© 2026 Образовательный портал «Цифровая экономика». Все права защищены.</p>
+        </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.netjsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"></script>
     <script>
-        const burgerBtn = document.getElementById('burgerBtn');
-        const nav = document.querySelector('.main-nav');
-        const overlay = document.querySelector('.drawer-overlay');
-        const closeBtn = document.getElementById('drawerClose');
-
-        function toggleDrawer(open) {
-            nav.classList.toggle('open', open);
-            burgerBtn.classList.toggle('open', open);
-            overlay.classList.toggle('open', open);
-            burgerBtn.setAttribute('aria-expanded', open);
-        }
-
-        burgerBtn.addEventListener('click', () => {
-            toggleDrawer(!nav.classList.contains('open'));
-        });
-
-        closeBtn.addEventListener('click', () => toggleDrawer(false));
-        overlay.addEventListener('click', () => toggleDrawer(false));
-
         const fileInput = document.getElementById('fileInput');
         const browseLink = document.getElementById('browseLink');
         const uploadForm = document.getElementById('uploadForm');
@@ -110,18 +119,13 @@
             const file = e.target.files[0];
             if (file) {
                 fileNameDiv.textContent = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Мб)`;
-                fileNameDiv.classList.add('visible');
+                fileNameDiv.classList.remove('d-none');
             }
         });
 
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-            uploadForm.addEventListener(eventName, preventDefaults, false);
+            uploadForm.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
         });
-
-        function preventDefaults(e) {
-            e.preventDefault();
-            e.stopPropagation();
-        }
 
         ['dragenter', 'dragover'].forEach(eventName => {
             uploadForm.addEventListener(eventName, () => uploadForm.classList.add('dragover'), false);
@@ -131,51 +135,35 @@
             uploadForm.addEventListener(eventName, () => uploadForm.classList.remove('dragover'), false);
         });
 
-        uploadForm.addEventListener('drop', handleDrop, false);
-
-        function handleDrop(e) {
-            const dt = e.dataTransfer;
-            const files = dt.files;
+        uploadForm.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
             if (files.length > 0) {
                 const file = files[0];
-                if (file.size > 10 * 1024 * 1024) {
-                    alert('Файл слишком большой! Максимум 10 Мб.');
-                    return;
-                }
-                if (!file.type.includes('pdf') && !file.type.includes('msword')) {
-                    alert('Неверный формат! Разрешены только .pdf и .docx');
-                    return;
-                }
-                
+                if (file.size > 10 * 1024 * 1024) { alert('Файл слишком большой! Максимум 10 Мб.'); return; }
                 fileNameDiv.textContent = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Мб)`;
-                fileNameDiv.classList.add('visible');
-                
+                fileNameDiv.classList.remove('d-none');
                 simulateUpload();
             }
-        }
+        }, false);
 
         submitBtn.addEventListener('click', () => {
-            const file = fileInput.files[0];
-            if (!file) {
-                alert('Пожалуйста, выберите файл для загрузки!');
-                return;
-            }
+            if (fileNameDiv.classList.contains('d-none')) { alert('Пожалуйста, выберите файл для загрузки!'); return; }
             simulateUpload();
         });
 
         function simulateUpload() {
-            progressWrapper.classList.add('active');
+            progressWrapper.classList.remove('d-none');
             let width = 0;
             const interval = setInterval(() => {
                 if (width >= 100) {
                     clearInterval(interval);
                     progressText.textContent = 'Файл успешно загружен!';
-                    progressText.style.color = '#22c55e';
+                    progressText.classList.replace('text-secondary', 'text-success');
                     submitBtn.textContent = 'Задание сдано';
-                    submitBtn.style.backgroundColor = '#22c55e';
+                    submitBtn.classList.replace('btn-primary', 'btn-success');
                     alert('Файл отправлен на проверку преподавателю!');
                 } else {
-                    width += Math.random() * 15;
+                    width += Math.random() * 20;
                     if (width > 100) width = 100;
                     progressBar.style.width = width + '%';
                     progressText.textContent = 'Загрузка: ' + Math.round(width) + '%';

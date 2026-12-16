@@ -1,6 +1,3 @@
-/* =========================================================
-   1. ПЕРЕМЕННЫЕ UI KIT И СЕЛЕКТОРЫ ТЕГОВ
-   ========================================================= */
 :root {
     --primary-color: #2A5CFF;
     --primary-hover: #1e4ad8;
@@ -10,461 +7,125 @@
     --text-secondary: #64748B;
     --border-color: #e5e7eb;
     --success-color: #22c55e;
-    --error-color: #ef4444;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
     font-family: 'Inter', system-ui, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
-    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* =========================================================
-   2. ОСНОВНЫЕ РАЗДЕЛЫ (ШАПКА, МЕНЮ, КОНТЕНТ, ПОДВАЛ)
-   ========================================================= */
-header {
+main {
+    flex: 1;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-outline-secondary {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.navbar {
     background-color: var(--card-bg);
     border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 40px;
-    height: 72px;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
+    min-height: 72px;
 }
 
 .logo-img {
-    height: 48px;
+    height: 44px;
     width: auto;
     object-fit: contain;
 }
 
-/* Вложенные селекторы (потомков) для меню и навигации */
-.main-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 32px;
-}
-
-.main-nav li a {
-    text-decoration: none;
+.nav-link {
     color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 500;
-    transition: color 0.2s;
-}
-
-/* Селектор атрибутов для активной ссылки меню */
-.nav-link:hover,
-.nav-link[aria-current="page"] {
-    color: var(--primary-color);
-}
-
-.btn-login {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 0.2s;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-login:hover {
-    background-color: var(--primary-hover);
-}
-
-/* Селекторы идентификаторов (#id) для элементов управления */
-#burgerBtn {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.burger span {
-    display: block;
-    width: 24px;
-    height: 3px;
-    background-color: var(--text-main);
-    border-radius: 2px;
-    transition: transform 0.2s, opacity 0.2s;
-}
-
-.burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-#drawerClose {
-    display: none;
-}
-
-main {
-    max-width: 1280px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 40px;
-}
-
-footer {
-    padding: 40px;
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 14px;
-    border-top: 1px solid var(--border-color);
-    margin-top: 40px;
-}
-
-/* =========================================================
-   3. ОБЩИЕ ЗАГОЛОВКИ, ХЛЕБНЫЕ КРОШКИ И ФОРМЫ
-   ========================================================= */
-h1 {
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 16px;
-    color: var(--text-main);
-}
-
-.subtitle {
-    color: var(--text-secondary);
-    margin-bottom: 32px;
     font-size: 15px;
+    font-weight: 500;
 }
 
-.breadcrumbs {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 24px;
-    font-size: 13px;
-    color: var(--text-secondary);
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
 }
 
-.breadcrumbs a {
-    color: var(--text-secondary);
-    text-decoration: none;
+.card {
+    border-color: var(--border-color);
+    border-radius: 16px;
 }
-
-.breadcrumbs a:hover {
-    color: var(--primary-color);
-}
-
-.form-group { margin-bottom: 16px; }
-
-.form-label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-/* Селекторы атрибутов для полей ввода */
-input[type="email"],
-input[type="password"],
-input[type="text"] {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border-color);
+.form-control {
     border-radius: 12px;
-    font-size: 14px;
-    color: var(--text-main);
+    padding: 12px;
+    border-color: var(--border-color);
 }
 
-.form-input:focus {
-    outline: none;
+.form-control:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(42, 92, 255, 0.1);
+    box-shadow: 0 0 0 0.2rem rgba(42, 92, 255, 0.15);
 }
 
-/* =========================================================
-   4. ГЛАВНАЯ СТРАНИЦА (index.html)
-   ========================================================= */
+.nav-pills .nav-link {
+    border-radius: 12px;
+    color: var(--text-secondary);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff !important;
+}
+
 .hero-section {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     background-color: #f0f5ff;
     border-radius: 24px;
-    padding: 60px;
-    margin-bottom: 40px;
-}
-
-.hero-content h1 {
-    font-size: 36px;
-    line-height: 1.2;
-    margin-bottom: 16px;
-}
-
-.hero-content p {
-    color: var(--text-secondary);
-    font-size: 16px;
-    margin-bottom: 24px;
-    max-width: 480px;
-}
-
-.hero-btn {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 14px 32px;
-    border-radius: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-block;
-    transition: transform 0.2s;
-}
-
-.hero-btn:hover { transform: translateY(-2px); }
-
-.hero-illustration {
-    flex: 1;
-    text-align: right;
-}
-
-.hero-illustration img {
-    width: 100%;
-    max-width: 500px;
-    height: auto;
-}
-
-.steps-section { padding: 60px 0 20px 0; }
-
-.steps-section h2 {
-    text-align: center;
-    margin: 0 0 40px 0;
-    color: var(--text-main);
-    font-size: 28px;
-}
-
-.steps-list {
-    width: 516px;
-    max-width: 90%;
-    margin: 0 auto;
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.step-card {
-    display: flex;
-    align-items: center;
-    height: 81px;
-    background-color: #ffffff;
-    border: solid #E2E8F0 2px;
-    border-radius: 12px;
 }
 
 .step-number {
-    font-weight: bold;
+    font-weight: 800;
     font-size: 22px;
-    width: 70px;
-    text-align: center;
-    padding-left: 10px;
-    flex-shrink: 0;
-}
-
-.step-text {
-    flex-grow: 1;
-    text-align: center;
-    padding-right: 40px;
-    color: var(--text-main);
-    font-size: 15px;
-    margin: 0;
+    min-width: 48px;
 }
 
 .step-01 { color: #00CC88; }
 .step-02 { color: #2A5CFF; }
 .step-03 { color: #6C2AFF; }
 
-.faq-aside {
-    width: 516px;
-    max-width: 90%;
-    margin: 20px auto 0 auto;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-.faq-aside details {
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    padding: 12px 16px;
-    background-color: #f8fafc;
-}
-
-.faq-aside summary {
-    cursor: pointer;
-    font-weight: bold;
-    color: var(--text-main);
-}
-
-.faq-aside p {
-    margin: 10px 0 0 0;
-    line-height: 1.5;
-}
-
-/* =========================================================
-   5. КАТАЛОГ КУРСОВ (kursy.html)
-   ========================================================= */
-.course-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
-    margin-bottom: 64px;
-}
-
-.course-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.course-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-}
-
-.course-card figure { margin: 0; }
-
 .course-banner {
     height: 120px;
     width: 100%;
+    border-radius: 15px 15px 0 0;
 }
 
 .banner-finance { background: #8b2fe8; }
 .banner-security { background: #22c55e; }
 .banner-business { background: #2f6bff; }
 
-.course-info {
-    padding: 16px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.course-info h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--text-main);
-}
-
-.course-info p {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
-    flex-grow: 1;
-}
-
-.progress-bar-container {
-    margin-bottom: 16px;
-    height: 6px;
-    background: var(--border-color);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.progress-bar-fill {
-    height: 100%;
-    background: #22c55e;
-    width: 45%;
-    border-radius: 3px;
-}
-
-.btn-start {
-    width: 100%;
-    padding: 12px;
-    background: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.btn-start:hover { background: var(--primary-hover); }
-
-.info-block {
-    margin-top: 48px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 24px;
-}
-
-.info-block h2 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--text-main);
-}
-
-.info-block ul { list-style: none; }
-
-.info-block li {
-    margin-bottom: 10px;
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-/* =========================================================
-   6. ПРАКТИКУМ (praktikum.html)
-   ========================================================= */
-#uploadForm {
+.upload-container {
     border: 2px dashed var(--border-color);
     border-radius: 16px;
-    padding: 40px;
-    text-align: center;
-    background: #ffffff;
-    transition: all 0.3s ease;
-    position: relative;
+    background-color: var(--card-bg);
+    transition: all 0.2s ease;
 }
 
-#uploadForm.dragover {
+.upload-container.dragover {
     border-color: var(--primary-color);
     background-color: #f0f7ff;
-}
-
-.upload-icon {
-    font-size: 48px;
-    margin-bottom: 16px;
-    display: block;
-    color: var(--primary-color);
-}
-
-.upload-text {
-    font-size: 16px;
-    color: var(--text-main);
-    margin-bottom: 8px;
 }
 
 .upload-link {
@@ -474,436 +135,34 @@ input[type="text"] {
     text-decoration: underline;
 }
 
-.upload-link:hover { color: var(--primary-hover); }
-
-#fileName {
-    margin-top: 16px;
-    padding: 8px 16px;
-    background: #f1f5f9;
-    border-radius: 8px;
-    font-size: 14px;
-    color: var(--text-main);
-    display: none;
-}
-
-#fileName.visible { display: block; }
-
-.progress-wrapper {
-    margin-top: 24px;
-    display: none;
-}
-
-.progress-wrapper.active { display: block; }
-
-.progress-bar-bg {
-    height: 8px;
-    background: #e5e7eb;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.progress-text {
-    margin-top: 8px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    text-align: center;
-}
-
-.actions-row {
-    display: flex;
-    gap: 16px;
-    margin-top: 32px;
-    flex-wrap: wrap;
-}
-
-.btn-primary {
-    flex: 1;
-    min-width: 200px;
-    background: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.btn-primary:hover { background: var(--primary-hover); }
-
-.btn-secondary {
-    flex: 1;
-    min-width: 200px;
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-    padding: 14px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.btn-secondary:hover {
-    border-color: var(--text-main);
-    color: var(--text-main);
-}
-
-/* =========================================================
-   7. ПРОФИЛЬ (profil.html)
-   ========================================================= */
-.profile-grid {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 32px;
-}
-
-.profile-sidebar {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 32px;
-    text-align: center;
-    border: 1px solid var(--border-color);
-}
-
 .avatar-wrapper {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
     background: #e0e7ff;
     border-radius: 50%;
-    margin: 0 auto 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-color);
-    font-size: 48px;
-    overflow: hidden;
-    border: 4px solid var(--card-bg);
+    font-size: 44px;
 }
 
-.user-name {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--text-main);
-}
-
-.user-role {
-    font-size: 14px;
+footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
     color: var(--text-secondary);
-    margin-bottom: 24px;
-}
-
-.stats-list {
-    list-style: none;
-    margin-bottom: 24px;
-}
-
-.stats-list li {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid #f1f5f9;
     font-size: 14px;
-    color: var(--text-secondary);
 }
 
-.stats-list li:last-child { border-bottom: none; }
-.stats-list .stat-value { color: var(--text-main); font-weight: 600; }
-
-.btn-edit {
-    width: 100%;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    color: var(--text-main);
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.btn-edit:hover { border-color: var(--text-main); }
-
-.profile-main {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.stat-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 24px;
-}
-
-.stat-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 24px;
-}
-
-.stat-card h3 {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-}
-
-.stat-card .value {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--text-main);
-}
-
-.stat-card.type-progress .value { color: var(--primary-color); }
-.stat-card.type-points .value { color: #f59e0b; }
-.stat-card.type-certs .value { color: var(--success-color); }
-
-.settings-block {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 32px;
-    border: 1px solid var(--border-color);
-}
-
-.settings-block h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 24px;
-    color: var(--text-main);
-}
-
-.btn-save {
-    background: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 12px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.btn-save:hover { background: var(--primary-hover); }
-
-/* =========================================================
-   8. ВХОД В КАБИНЕТ (login.html)
-   ========================================================= */
-.login-main {
-    min-height: calc(100vh - 160px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-}
-
-.login-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 40px;
-    width: 100%;
-    max-width: 420px;
-}
-
-.login-card h1 {
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 8px;
-    text-align: center;
-}
-
-.login-card .subtitle {
-    font-size: 14px;
-    margin-bottom: 24px;
-    text-align: center;
-}
-
-.form-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    font-size: 13px;
-}
-
-.form-row a {
-    color: var(--primary-color);
-    text-decoration: none;
-}
-
-.btn-submit {
-    width: 100%;
-    padding: 12px;
-    background: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.btn-submit:hover { background: var(--primary-hover); }
-
-.register-hint {
-    margin-top: 16px;
-    text-align: center;
-    font-size: 14px;
-    color: var(--text-secondary);
-}
-
-.register-hint a {
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* =========================================================
-   9. АДАПТИВНОСТЬ: ПЛАНШЕТ (max-width: 1024px)
-   ========================================================= */
-@media (max-width: 1024px) {
-    .hero-section {
-        flex-direction: column;
-        padding: 40px 24px;
-    }
-    .hero-content { text-align: center; }
-    .hero-content p { max-width: 100%; }
-    .hero-illustration {
-        width: 100%;
-        text-align: center;
-        margin-top: 32px;
-    }
-    .hero-content h1 br { display: none; }
-
+@media (max-width: 991.98px) {
     .banner-finance { background: linear-gradient(135deg, #8b2fe8 0%, #22c55e 100%); }
     .banner-security { background: linear-gradient(135deg, #22c55e 0%, #2f6bff 100%); }
     .banner-business { background: linear-gradient(135deg, #2f6bff 0%, #8b2fe8 100%); }
-
-    .profile-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
 }
 
-/* =========================================================
-   10. АДАПТИВНОСТЬ: ТЕЛЕФОН (max-width: 768px)
-   ========================================================= */
-@media (max-width: 768px) {
-    header {
-        position: relative;
-        height: 64px;
-        min-height: 64px;
-        padding: 0 12px;
+@media (max-width: 767.98px) {
+    .logo-img {
+        height: 36px;
     }
-    .logo-container {
+    .navbar-brand-mobile {
         position: absolute;
         left: 50%;
-        top: 0;
-        height: 64px;
         transform: translateX(-50%);
     }
-    .logo-img { height: 36px; }
-    #burgerBtn {
-        display: flex;
-        order: 1;
-    }
-    .btn-login {
-        order: 3;
-        margin-left: auto;
-        padding: 8px 16px;
-        font-size: 13px;
-    }
-    .main-nav {
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 280px;
-        max-width: 80vw;
-        height: 100vh;
-        background-color: var(--card-bg);
-        padding-top: 80px;
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-        z-index: 1000;
-        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
-    }
-    .main-nav.open { transform: translateX(0); }
-    .main-nav ul {
-        flex-direction: column;
-        gap: 0;
-        padding: 0;
-    }
-    .main-nav li { border-bottom: 1px solid var(--border-color); }
-    .main-nav .nav-link {
-        display: block;
-        padding: 16px 24px;
-        font-size: 16px;
-    }
-    #drawerClose {
-        display: block;
-        position: absolute;
-        top: 16px;
-        right: 12px;
-        width: 44px;
-        height: 44px;
-        background: none;
-        border: none;
-        font-size: 28px;
-        line-height: 1;
-        color: var(--text-main);
-        cursor: pointer;
-    }
-    .drawer-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(15, 23, 42, 0.4);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease;
-        z-index: 999;
-    }
-    .drawer-overlay.open {
-        opacity: 1;
-        visibility: visible;
-    }
-    main, .login-main { padding: 24px 16px; }
-    h1 { font-size: 24px; }
-    .hero-illustration { display: none; }
-    .hero-section { padding: 32px 20px; }
-    .hero-content h1 { font-size: 26px; }
-    .steps-section { padding: 40px 0 10px 0; }
-    .step-card {
-        height: auto;
-        padding: 14px 10px;
-    }
-    .step-text { padding-right: 10px; }
-    .faq-aside { margin-top: 30px; }
-    .course-grid { gap: 16px; }
-    #uploadForm { padding: 28px 16px; }
-    .upload-icon { font-size: 36px; }
-    .upload-text { font-size: 14px; }
-    .actions-row {
-        flex-direction: column;
-        gap: 12px;
-    }
-    .btn-primary, .btn-secondary, .btn-save {
-        min-width: 0;
-        width: 100%;
-    }
-    .profile-sidebar { padding: 24px 16px; }
-    .avatar-wrapper {
-        width: 96px;
-        height: 96px;
-        font-size: 40px;
-    }
-    .stat-cards { gap: 16px; }
-    .stat-card { padding: 18px; }
-    .stat-card .value { font-size: 24px; }
-    .settings-block { padding: 24px 16px; }
-    .login-card { padding: 28px 20px; }
-    footer { padding: 24px; }
 }
